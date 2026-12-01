@@ -35,6 +35,7 @@ Edit commerce_config.json before using Commerce tools:
 
 ```json
 {
+  "mcp": {"api_key": "replace-with-your-own-long-random-key"},
   "commerce": {
     "backend_url": "https://your-backend.example.com/hac",
     "username": "your-commerce-user",
@@ -76,7 +77,7 @@ chmod +x sap-commerce-mcp-linux-x64 start-http.sh
 ./start-http.sh
 ```
 
-The launcher asks you to choose an MCP API key (hidden input). Remember it for the Joule connection. Keep the terminal open; Ctrl+C stops the server. Launchers listen on 127.0.0.1:8080.
+Fill mcp.api_key in commerce_config.json with your own long random key. The launcher reads it without prompting; use the same key in Joule. Keep the terminal open; Ctrl+C stops the server. Launchers listen on 127.0.0.1:8080.
 
 ## Use a configuration in another folder
 
@@ -98,29 +99,23 @@ When starting the executable directly, it also reads commerce_config.json beside
 
 ```bash
 export COMMERCE_CONFIG_FILE="/home/chris/commerce/commerce_config.json"
-export MCP_ADMIN_KEY="replace-with-your-own-long-random-key"
 ./sap-commerce-mcp-linux-x64 --transport http --host 127.0.0.1 --port 8080
 ```
 
 Use the corresponding executable on macOS or Windows. Existing SAP_COMMERCE_*, HAC_* and STOREFRONT_* environment variables can override JSON values. Restart after editing the config. Preserve your own JSON when upgrading; do not overwrite it with the next ZIP's default.
 
-## When do I need an API key?
+## Authentication: one setting
 
-| Mode | API key requirement |
+Set mcp.api_key in commerce_config.json:
+
+| Value | HTTP behavior |
 | --- | --- |
-| HTTP / Streamable HTTP, default mode (including all supplied launchers) | Required; set MCP_ADMIN_KEY on the server and supply the same key in Joule |
-| HTTP with MCP_LOCAL_NO_AUTH=true and a backend classified as local | No key; this local-only exception does not apply to a remote cloud backend |
-| HTTP with explicitly configured MCP_NO_AUTH=true | Authentication disabled; no key. Use only in a trusted deployment; all reachable clients receive admin access |
-| stdio, started by a client | No HTTP API key; Commerce credentials are still required |
-| /health endpoint | No key; a successful health check does not verify MCP authentication |
+| Empty string | No authentication; connect using the plain /mcp URL |
+| Nonempty string | Authentication required; Joule must provide this key |
 
-**MCP_ADMIN_KEY and commerce.password are different.** commerce.password logs this program into your Commerce backend. MCP_ADMIN_KEY allows Joule to access this program; you choose it yourself, and no OpenAI/Gemini API key is needed for this connection. To reuse a key across restarts, set MCP_ADMIN_KEY in the launcher process environment before starting it. If you choose a different key on restart, update Joule too.
+The supplied default is empty, so HTTP starts without authentication. For authentication, choose your own long random key and save it in the JSON. The launchers read this file without prompting. This setting applies to local and remote backends. Legacy MCP_NO_AUTH and MCP_LOCAL_NO_AUTH flags no longer bypass a nonempty key.
 
-For an explicitly trusted local no-auth session, start the executable directly (the supplied launchers always request a key):
-
-```bash
-MCP_NO_AUTH=true ./sap-commerce-mcp-linux-x64 --transport http --host 127.0.0.1 --port 8080
-```
+mcp.api_key protects access to the MCP service; commerce.password logs the service into Commerce. MCP_ADMIN_KEY remains an optional environment override; explicitly empty means no authentication. Restart after editing the JSON. No OpenAI/Gemini key is needed for this connection. /health and stdio do not require an HTTP key.
 
 ## Connect Joule Work Desktop
 
@@ -136,7 +131,7 @@ For default authenticated startup, set the Authorization header to Bearer YOUR_M
 http://127.0.0.1:8080/mcp?api_key=YOUR_MCP_API_KEY
 ```
 
-Replace the placeholder with the same key set on the server; percent-encode URL special characters. In an explicitly enabled no-auth mode, use the plain /mcp URL. UI labels vary by Joule version. Refresh the tools after connecting.
+Replace the placeholder with the same key set on the server; percent-encode URL special characters. When api_key is empty, use the plain /mcp URL. UI labels vary by Joule version. Refresh the tools after connecting.
 
 127.0.0.1 works only when Joule and the program are on the same computer. If the program runs on a Linux server and Joule on your Mac, use the server's reachable HTTPS MCP address, not your Mac's localhost; configure listening and a reverse proxy for that deployment. This host's existing deployed service keeps its configured listener.
 

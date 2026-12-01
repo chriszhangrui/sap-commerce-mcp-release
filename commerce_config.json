@@ -1,4 +1,7 @@
 {
+  "mcp": {
+    "api_key": ""
+  },
   "commerce": {
     "backend_url": "https://localhost:9002",
     "username": "admin",
