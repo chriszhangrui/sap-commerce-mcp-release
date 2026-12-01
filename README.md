@@ -31,13 +31,13 @@ SAP-Commerce-MCP/
 
 Keep the executable, launcher and commerce_config.json in the **same folder** for the default setup. If downloading the executable alone, create this layout yourself. Do not run the program inside the ZIP.
 
-Edit commerce_config.json before using Commerce tools:
+Edit commerce_config.json before using Commerce tools. Obtain the complete backend endpoint and Commerce credentials from the service operator; copy the full URL including its path exactly as supplied. The server does not add or discover a missing path. The example endpoint below is a placeholder:
 
 ```json
 {
   "mcp": {"api_key": "replace-with-your-own-long-random-key"},
   "commerce": {
-    "backend_url": "https://your-backend.example.com/hac",
+    "backend_url": "https://your-commerce-endpoint.example.com/operator-provided-path",
     "username": "your-commerce-user",
     "password": "your-commerce-password",
     "env_role": "dev"
@@ -102,7 +102,7 @@ export COMMERCE_CONFIG_FILE="/home/chris/commerce/commerce_config.json"
 ./sap-commerce-mcp-linux-x64 --transport http --host 127.0.0.1 --port 8080
 ```
 
-Use the corresponding executable on macOS or Windows. Existing SAP_COMMERCE_*, HAC_* and STOREFRONT_* environment variables can override JSON values. Restart after editing the config. Preserve your own JSON when upgrading; do not overwrite it with the next ZIP's default.
+Use the corresponding executable on macOS or Windows. Existing SAP_COMMERCE_* and STOREFRONT_* environment variables, as well as legacy connection overrides, can override JSON values. Restart after editing the config. Preserve your own JSON when upgrading; do not overwrite it with the next ZIP's default.
 
 ## Authentication: one setting
 

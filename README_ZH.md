@@ -31,13 +31,13 @@ SAP-Commerce-MCP/
 
 默认把**程序、启动脚本、commerce_config.json 放在同一个文件夹**。只下载单独程序时，也按此结构放置配置和脚本。不要直接在 ZIP 内运行。
 
-调用 Commerce 工具前，编辑 commerce_config.json：
+调用 Commerce 工具前，编辑 commerce_config.json。完整后端端点和 Commerce 账号由服务维护者提供，请原样填写包含路径的完整 URL，程序不会补齐或自动发现缺失路径。下面的端点仅为占位示例：
 
 ```json
 {
   "mcp": {"api_key": "replace-with-your-own-long-random-key"},
   "commerce": {
-    "backend_url": "https://your-backend.example.com/hac",
+    "backend_url": "https://your-commerce-endpoint.example.com/operator-provided-path",
     "username": "your-commerce-user",
     "password": "your-commerce-password",
     "env_role": "dev"
@@ -102,7 +102,7 @@ export COMMERCE_CONFIG_FILE="/home/chris/commerce/commerce_config.json"
 ./sap-commerce-mcp-linux-x64 --transport http --host 127.0.0.1 --port 8080
 ```
 
-macOS、Windows 换成对应可执行文件。已有 SAP_COMMERCE_*、HAC_*、STOREFRONT_* 环境变量会覆盖 JSON 中的值。修改配置后重启。升级时保留自己的 JSON，不要用新 ZIP 的默认配置覆盖。
+macOS、Windows 换成对应可执行文件。已有 SAP_COMMERCE_*、STOREFRONT_* 环境变量及旧版连接覆盖设置会覆盖 JSON 中的值。修改配置后重启。升级时保留自己的 JSON，不要用新 ZIP 的默认配置覆盖。
 
 ## 认证只看一个配置
 
