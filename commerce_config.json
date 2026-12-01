@@ -1,0 +1,16 @@
+{
+  "commerce": {
+    "backend_url": "https://localhost:9002",
+    "username": "admin",
+    "password": "",
+    "env_role": "dev"
+  },
+  "storefronts": {
+    "b2b_origin": "http://localhost:4200",
+    "b2c_origin": "http://localhost:4201",
+    "default_origin": "http://localhost:4200"
+  },
+  "network": {
+    "domain_ip_bypass": {}
+  }
+}
